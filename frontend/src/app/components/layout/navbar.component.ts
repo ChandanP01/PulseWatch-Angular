@@ -15,7 +15,7 @@ import { ThemeToggleComponent } from '../common/theme-toggle.component';
           type="button"
           (click)="menuToggled.emit()"
           aria-label="Toggle navigation menu"
-          class="md:hidden p-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors"
+          class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors shrink-0"
         >
           <app-icon name="menu" iconClass="w-5 h-5" />
         </button>

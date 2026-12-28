@@ -16,24 +16,32 @@ import { AppIconComponent } from '../common/app-icon.component';
     }
 
     <aside
-      class="fixed md:sticky top-16 left-0 z-50 md:z-30 w-64 h-[calc(100vh-4rem)] border-r border-slate-800 bg-slate-900 md:bg-slate-900/40 flex flex-col justify-between p-4 transition-transform duration-200 ease-out"
+      class="fixed md:sticky top-0 md:top-16 left-0 z-50 md:z-30 w-64 h-screen md:h-[calc(100vh-4rem)] border-r border-slate-800 bg-slate-900 md:bg-slate-900/40 flex flex-col justify-between p-4 transition-transform duration-200 ease-out"
       [class.-translate-x-full]="!mobileOpen"
       [class.translate-x-0]="mobileOpen"
       [class.md:translate-x-0]="true"
     >
-      <div class="space-y-6">
-        <div class="flex items-center justify-between px-3">
-          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Platform Operations
-          </span>
+      <div class="space-y-5">
+        <!-- Mobile Drawer Brand Header -->
+        <div class="flex md:hidden items-center justify-between pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2.5">
+            <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-tr from-sky-500 to-indigo-600 shadow-lg shadow-sky-500/20">
+              <app-icon name="activity" iconClass="w-4 h-4 text-white" />
+            </div>
+            <span class="font-bold text-base tracking-tight text-slate-100">PulseWatch</span>
+          </div>
           <button
             type="button"
             (click)="closed.emit()"
-            class="md:hidden p-1 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800"
             aria-label="Close navigation menu"
           >
             <app-icon name="x" iconClass="w-4 h-4" />
           </button>
+        </div>
+
+        <div class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+          Platform Operations
         </div>
 
         <nav class="space-y-1">
