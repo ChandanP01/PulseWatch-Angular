@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://pulsewatch-angular.onrender.com"
+      "destination": "https://pulsewatch-angular.onrender.com/api/$1"
     },
     {
       "source": "/(.*)",
