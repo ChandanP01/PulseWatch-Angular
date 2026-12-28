@@ -166,38 +166,68 @@ const AVATAR_PRESETS = [
             <form (ngSubmit)="handleChangePassword()" class="space-y-3.5">
               <div>
                 <label class="block text-xs font-medium text-slate-300 mb-1">Current Password</label>
-                <input
-                  type="password"
-                  required
-                  name="currentPassword"
-                  placeholder="••••••••••••"
-                  [(ngModel)]="currentPassword"
-                  class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100 focus:outline-none focus:border-sky-500"
-                />
+                <div class="relative">
+                  <input
+                    [type]="showCurrentPassword() ? 'text' : 'password'"
+                    required
+                    name="currentPassword"
+                    placeholder="••••••••••••"
+                    [(ngModel)]="currentPassword"
+                    class="w-full pl-3.5 pr-10 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100 focus:outline-none focus:border-sky-500"
+                  />
+                  <button
+                    type="button"
+                    (click)="showCurrentPassword.set(!showCurrentPassword())"
+                    [attr.aria-label]="showCurrentPassword() ? 'Hide password' : 'Show password'"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-slate-400 hover:text-slate-200 transition-colors"
+                  >
+                    <app-icon [name]="showCurrentPassword() ? 'eye-off' : 'eye'" iconClass="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-medium text-slate-300 mb-1">New Password</label>
-                  <input
-                    type="password"
-                    required
-                    name="newPassword"
-                    placeholder="Min. 6 characters"
-                    [(ngModel)]="newPassword"
-                    class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100 focus:outline-none focus:border-sky-500"
-                  />
+                  <div class="relative">
+                    <input
+                      [type]="showNewPassword() ? 'text' : 'password'"
+                      required
+                      name="newPassword"
+                      placeholder="Min. 6 characters"
+                      [(ngModel)]="newPassword"
+                      class="w-full pl-3.5 pr-10 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100 focus:outline-none focus:border-sky-500"
+                    />
+                    <button
+                      type="button"
+                      (click)="showNewPassword.set(!showNewPassword())"
+                      [attr.aria-label]="showNewPassword() ? 'Hide password' : 'Show password'"
+                      class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-slate-400 hover:text-slate-200 transition-colors"
+                    >
+                      <app-icon [name]="showNewPassword() ? 'eye-off' : 'eye'" iconClass="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
                 <div>
                   <label class="block text-xs font-medium text-slate-300 mb-1">Confirm New Password</label>
-                  <input
-                    type="password"
-                    required
-                    name="confirmPassword"
-                    placeholder="Re-type password"
-                    [(ngModel)]="confirmPassword"
-                    class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100 focus:outline-none focus:border-sky-500"
-                  />
+                  <div class="relative">
+                    <input
+                      [type]="showConfirmPassword() ? 'text' : 'password'"
+                      required
+                      name="confirmPassword"
+                      placeholder="Re-type password"
+                      [(ngModel)]="confirmPassword"
+                      class="w-full pl-3.5 pr-10 py-2 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100 focus:outline-none focus:border-sky-500"
+                    />
+                    <button
+                      type="button"
+                      (click)="showConfirmPassword.set(!showConfirmPassword())"
+                      [attr.aria-label]="showConfirmPassword() ? 'Hide password' : 'Show password'"
+                      class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-slate-400 hover:text-slate-200 transition-colors"
+                    >
+                      <app-icon [name]="showConfirmPassword() ? 'eye-off' : 'eye'" iconClass="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -318,6 +348,9 @@ export class SettingsPageComponent {
   currentPassword = '';
   newPassword = '';
   confirmPassword = '';
+  readonly showCurrentPassword = signal(false);
+  readonly showNewPassword = signal(false);
+  readonly showConfirmPassword = signal(false);
   readonly isChangingPassword = signal(false);
 
   handleImageFileChange(event: Event): void {

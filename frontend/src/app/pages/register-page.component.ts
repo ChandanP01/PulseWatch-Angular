@@ -88,13 +88,21 @@ import { ThemeToggleComponent } from '../components/common/theme-toggle.componen
               <div class="relative">
                 <app-icon name="lock" iconClass="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
-                  type="password"
+                  [type]="showPassword() ? 'text' : 'password'"
                   required
                   name="password"
                   placeholder="Minimum 6 characters"
                   [(ngModel)]="password"
-                  class="w-full pl-9 pr-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-sky-500 placeholder:text-slate-600"
+                  class="w-full pl-9 pr-10 py-2 bg-slate-950 border border-slate-800 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-sky-500 placeholder:text-slate-600"
                 />
+                <button
+                  type="button"
+                  (click)="showPassword.set(!showPassword())"
+                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-slate-400 hover:text-slate-200 transition-colors"
+                >
+                  <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" iconClass="w-4 h-4" />
+                </button>
               </div>
             </div>
 
@@ -129,6 +137,7 @@ export class RegisterPageComponent {
   orgName = '';
   email = '';
   password = '';
+  readonly showPassword = signal(false);
   readonly isLoading = signal(false);
   readonly error = signal<string | null>(null);
 
