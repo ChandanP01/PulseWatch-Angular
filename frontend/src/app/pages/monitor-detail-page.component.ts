@@ -87,18 +87,18 @@ import { LatencyChartComponent } from '../components/monitors/latency-chart.comp
                   }
                 </div>
 
-                <div class="flex items-center gap-3 text-xs text-slate-400 mt-2">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400 mt-2">
                   <a
                     [href]="monitor()!.url"
                     target="_blank"
                     rel="noreferrer"
-                    class="hover:text-sky-400 flex items-center gap-1"
+                    class="hover:text-sky-400 flex items-center gap-1 break-all"
                   >
                     {{ monitor()!.url }}
-                    <app-icon name="external-link" iconClass="w-3.5 h-3.5 opacity-60" />
+                    <app-icon name="external-link" iconClass="w-3.5 h-3.5 opacity-60 shrink-0" />
                   </a>
-                  <span>•</span>
-                  <span class="flex items-center gap-1">
+                  <span class="hidden sm:inline">•</span>
+                  <span class="flex items-center gap-1 shrink-0">
                     <app-icon name="clock" iconClass="w-3.5 h-3.5 text-slate-500" />
                     Check frequency: {{ monitor()!.intervalSeconds }}s
                   </span>

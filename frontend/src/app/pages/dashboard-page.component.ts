@@ -145,7 +145,7 @@ type FilterMode = 'ALL' | 'UP' | 'DOWN' | 'PAUSED';
             />
           </div>
 
-          <div class="flex items-center p-0.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+          <div class="w-full sm:w-auto grid grid-cols-4 sm:flex items-center p-0.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
             @for (mode of filterModes; track mode) {
               <button
                 type="button"

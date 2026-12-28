@@ -61,18 +61,18 @@ import { SegmentedHeartbeatBarComponent } from './segmented-heartbeat-bar.compon
               }
             </div>
 
-            <div class="flex items-center gap-3 text-xs text-slate-400 mt-1">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400 mt-1">
               <a
                 [href]="monitor.url"
                 target="_blank"
                 rel="noreferrer"
-                class="hover:text-sky-400 flex items-center gap-1 truncate max-w-xs"
+                class="hover:text-sky-400 flex items-center gap-1 truncate max-w-full sm:max-w-xs"
               >
-                {{ monitor.url }}
-                <app-icon name="external-link" iconClass="w-3 h-3 opacity-60" />
+                <span class="truncate">{{ monitor.url }}</span>
+                <app-icon name="external-link" iconClass="w-3 h-3 opacity-60 shrink-0" />
               </a>
-              <span>•</span>
-              <span class="flex items-center gap-1">
+              <span class="hidden sm:inline">•</span>
+              <span class="flex items-center gap-1 shrink-0">
                 <app-icon name="clock" iconClass="w-3 h-3 text-slate-500" />
                 every {{ monitor.intervalSeconds }}s
               </span>

@@ -23,7 +23,7 @@ export interface ChartPoint {
       } @else {
         <svg
           [attr.viewBox]="'0 0 ' + svgWidth + ' ' + svgHeight"
-          class="w-full h-full overflow-visible"
+          class="w-full h-full overflow-hidden"
           preserveAspectRatio="none"
         >
           <defs>

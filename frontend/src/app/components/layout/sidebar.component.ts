@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AppIconComponent } from '../common/app-icon.component';
 
@@ -7,15 +7,39 @@ import { AppIconComponent } from '../common/app-icon.component';
   standalone: true,
   imports: [RouterLink, RouterLinkActive, AppIconComponent],
   template: `
-    <aside class="w-64 border-r border-slate-800 bg-slate-900/40 flex flex-col justify-between p-4 min-h-[calc(100vh-4rem)]">
+    <!-- Mobile Backdrop -->
+    @if (mobileOpen) {
+      <div
+        class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-sm md:hidden"
+        (click)="closed.emit()"
+      ></div>
+    }
+
+    <aside
+      class="fixed md:sticky top-16 left-0 z-50 md:z-30 w-64 h-[calc(100vh-4rem)] border-r border-slate-800 bg-slate-900 md:bg-slate-900/40 flex flex-col justify-between p-4 transition-transform duration-200 ease-out"
+      [class.-translate-x-full]="!mobileOpen"
+      [class.translate-x-0]="mobileOpen"
+      [class.md:translate-x-0]="true"
+    >
       <div class="space-y-6">
-        <div class="px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-          Platform Operations
+        <div class="flex items-center justify-between px-3">
+          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+            Platform Operations
+          </span>
+          <button
+            type="button"
+            (click)="closed.emit()"
+            class="md:hidden p-1 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+            aria-label="Close navigation menu"
+          >
+            <app-icon name="x" iconClass="w-4 h-4" />
+          </button>
         </div>
 
         <nav class="space-y-1">
           <a
             routerLink="/"
+            (click)="closed.emit()"
             routerLinkActive="bg-sky-500/10 text-sky-400 border border-sky-500/20"
             [routerLinkActiveOptions]="{ exact: true }"
             class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all group text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
@@ -28,6 +52,7 @@ import { AppIconComponent } from '../common/app-icon.component';
 
           <a
             routerLink="/incidents"
+            (click)="closed.emit()"
             routerLinkActive="bg-sky-500/10 text-sky-400 border border-sky-500/20"
             class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all group text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
           >
@@ -44,6 +69,7 @@ import { AppIconComponent } from '../common/app-icon.component';
 
           <a
             routerLink="/team"
+            (click)="closed.emit()"
             routerLinkActive="bg-sky-500/10 text-sky-400 border border-sky-500/20"
             class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all group text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
           >
@@ -55,6 +81,7 @@ import { AppIconComponent } from '../common/app-icon.component';
 
           <a
             routerLink="/audit"
+            (click)="closed.emit()"
             routerLinkActive="bg-sky-500/10 text-sky-400 border border-sky-500/20"
             class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all group text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
           >
@@ -66,6 +93,7 @@ import { AppIconComponent } from '../common/app-icon.component';
 
           <a
             routerLink="/settings"
+            (click)="closed.emit()"
             routerLinkActive="bg-sky-500/10 text-sky-400 border border-sky-500/20"
             class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all group text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
           >
@@ -96,4 +124,6 @@ import { AppIconComponent } from '../common/app-icon.component';
 })
 export class SidebarComponent {
   @Input() activeIncidentsCount = 0;
+  @Input() mobileOpen = false;
+  @Output() closed = new EventEmitter<void>();
 }

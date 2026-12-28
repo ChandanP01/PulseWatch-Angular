@@ -12,10 +12,17 @@ import { ApiResponse, DashboardOverview } from '../../models/pulsewatch.models';
   imports: [RouterOutlet, NavbarComponent, SidebarComponent],
   template: `
     <div class="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
-      <app-navbar [activeIncidentsCount]="activeIncidentsCount()" />
-      <div class="flex flex-1">
-        <app-sidebar [activeIncidentsCount]="activeIncidentsCount()" />
-        <main class="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full overflow-y-auto">
+      <app-navbar
+        [activeIncidentsCount]="activeIncidentsCount()"
+        (menuToggled)="mobileMenuOpen.set(!mobileMenuOpen())"
+      />
+      <div class="flex flex-1 min-w-0">
+        <app-sidebar
+          [activeIncidentsCount]="activeIncidentsCount()"
+          [mobileOpen]="mobileMenuOpen()"
+          (closed)="mobileMenuOpen.set(false)"
+        />
+        <main class="flex-1 min-w-0 p-4 sm:p-6 md:p-8 max-w-7xl mx-auto w-full overflow-y-auto">
           <router-outlet />
         </main>
       </div>
@@ -25,6 +32,7 @@ import { ApiResponse, DashboardOverview } from '../../models/pulsewatch.models';
 export class AppLayoutComponent implements OnInit, OnDestroy {
   private http = inject(HttpClient);
   readonly activeIncidentsCount = signal(0);
+  readonly mobileMenuOpen = signal(false);
   private intervalId?: ReturnType<typeof setInterval>;
 
   ngOnInit(): void {
